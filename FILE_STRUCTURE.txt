@@ -1,0 +1,203 @@
+SponsorFlow Authentication System - Complete File Structure
+============================================================
+
+ROOT DIRECTORY
+-------------
+├── .env.local.example              Environment variables template
+├── .eslintrc.json                  ESLint configuration
+├── .gitignore                      Git ignore rules
+├── AUTHENTICATION.md               Auth system complete reference
+├── IMPLEMENTATION_SUMMARY.md       What was implemented
+├── package.json                    Dependencies and scripts
+├── postcss.config.js              PostCSS configuration
+├── postcss.config.mjs             PostCSS configuration (ESM)
+├── QUICKSTART.md                   10-minute setup guide
+├── README.md                       Project overview
+├── SETUP.md                        Detailed setup instructions
+├── tailwind.config.ts             Tailwind CSS configuration
+├── tsconfig.json                   TypeScript configuration
+└── middleware.ts                   Next.js middleware (route protection)
+
+APP DIRECTORY (Next.js 14 App Router)
+-------------------------------------
+app/
+├── (auth)/                         Auth pages route group
+│   ├── forgot-password/
+│   │   └── page.tsx               Password reset request page
+│   ├── login/
+│   │   └── page.tsx               Login page
+│   ├── reset-password/
+│   │   └── page.tsx               Password reset completion page
+│   ├── signup/
+│   │   └── page.tsx               Registration page
+│   ├── verify-email/
+│   │   └── page.tsx               Email verification instructions
+│   └── layout.tsx                  Auth pages layout
+│
+├── api/auth/                       Authentication API routes
+│   ├── callback/
+│   │   └── route.ts               OAuth callback handler
+│   ├── logout/
+│   │   └── route.ts               Logout endpoint
+│   ├── session/
+│   │   └── route.ts               Session validation endpoint
+│   └── signup/
+│       └── route.ts               User registration endpoint
+│
+├── dashboard/
+│   └── page.tsx                    Protected dashboard page
+│
+├── onboarding/
+│   └── page.tsx                    New user onboarding page
+│
+├── providers/                      React Context providers
+│   ├── auth-provider.tsx           Global auth state management
+│   ├── organization-provider.tsx   Organization context management
+│   └── index.tsx                   Combined providers export
+│
+├── globals.css                     Global styles and CSS variables
+├── layout.tsx                      Root layout with providers
+└── page.tsx                        Landing page
+
+COMPONENTS DIRECTORY
+-------------------
+components/
+├── auth/                           Authentication components
+│   ├── auth-guard.tsx             Protected route wrapper
+│   ├── google-signin-button.tsx   Google OAuth button
+│   ├── login-form.tsx             Login form component
+│   ├── password-reset-form.tsx    Password reset form
+│   └── signup-form.tsx            Registration form
+│
+├── onboarding/                     Onboarding components
+│   ├── invite-team-members.tsx    Team invitation component
+│   ├── onboarding-wizard.tsx      Multi-step wizard
+│   └── organization-form.tsx      Organization setup form
+│
+└── ui/                             shadcn/ui components
+    ├── alert.tsx                   Alert component
+    ├── avatar.tsx                  Avatar component
+    ├── badge.tsx                   Badge component
+    ├── button.tsx                  Button component
+    ├── calendar.tsx                Calendar component
+    ├── card.tsx                    Card component
+    ├── checkbox.tsx                Checkbox component
+    ├── command.tsx                 Command palette
+    ├── dialog.tsx                  Dialog/modal component
+    ├── dropdown-menu.tsx           Dropdown menu component
+    ├── form.tsx                    Form wrapper component
+    ├── input.tsx                   Input component
+    ├── label.tsx                   Label component
+    ├── popover.tsx                 Popover component
+    ├── progress.tsx                Progress bar component
+    ├── select.tsx                  Select dropdown component
+    ├── separator.tsx               Separator component
+    ├── sheet.tsx                   Sheet/drawer component
+    ├── skeleton.tsx                Loading skeleton component
+    ├── switch.tsx                  Toggle switch component
+    ├── table.tsx                   Table component
+    ├── tabs.tsx                    Tabs component
+    ├── textarea.tsx                Textarea component
+    ├── toast.tsx                   Toast notification component
+    └── toaster.tsx                 Toast container component
+
+HOOKS DIRECTORY
+--------------
+hooks/
+├── useAuth.ts                      Authentication hook
+├── useOrganization.ts              Organization management hook
+├── useSession.ts                   Session monitoring hook
+└── useUser.ts                      User profile hook
+
+LIB DIRECTORY
+------------
+lib/
+├── supabase/                       Supabase configuration
+│   ├── auth-helpers.ts            Auth utility functions
+│   ├── client.ts                  Browser-side Supabase client
+│   ├── middleware.ts              Middleware helper for sessions
+│   ├── server.ts                  Server-side Supabase clients
+│   └── types.ts                   Database type definitions
+│
+└── utils.ts                        General utility functions
+
+SUPABASE DIRECTORY
+-----------------
+supabase/
+└── migrations/
+    └── 00001_auth_setup.sql       Database schema migration
+
+STYLES DIRECTORY
+---------------
+styles/                             (Additional styles if needed)
+
+TYPES DIRECTORY
+--------------
+types/                              (TypeScript type definitions)
+
+FILE STATISTICS
+--------------
+Total TypeScript/TSX files: 62
+Total Documentation files: 11
+Total Configuration files: 8
+Total Root files: 26
+
+LINES OF CODE (Estimated)
+-------------------------
+TypeScript/TSX:     ~3,500 lines
+SQL Migration:      ~400 lines
+Documentation:      ~2,500 lines
+Configuration:      ~200 lines
+Total:              ~6,600 lines
+
+KEY ENTRY POINTS
+---------------
+1. middleware.ts                    Route protection entry
+2. app/layout.tsx                   App initialization
+3. app/providers/index.tsx          State management setup
+4. lib/supabase/client.ts          Client-side auth
+5. lib/supabase/server.ts          Server-side auth
+
+AUTHENTICATION FLOW FILES
+-------------------------
+Sign Up:
+  - components/auth/signup-form.tsx
+  - app/api/auth/signup/route.ts
+  - app/(auth)/signup/page.tsx
+
+Sign In:
+  - components/auth/login-form.tsx
+  - lib/supabase/auth-helpers.ts
+  - app/(auth)/login/page.tsx
+
+Password Reset:
+  - components/auth/password-reset-form.tsx
+  - app/(auth)/forgot-password/page.tsx
+  - app/(auth)/reset-password/page.tsx
+
+OAuth:
+  - components/auth/google-signin-button.tsx
+  - app/api/auth/callback/route.ts
+
+Session Management:
+  - middleware.ts
+  - lib/supabase/middleware.ts
+  - hooks/useSession.ts
+
+DOCUMENTATION FILES
+------------------
+README.md                   Project overview and features
+SETUP.md                    Step-by-step setup guide
+QUICKSTART.md              10-minute quick start
+AUTHENTICATION.md          Complete auth reference
+IMPLEMENTATION_SUMMARY.md  Implementation details
+FILE_STRUCTURE.txt         This file
+
+IMPORTANT NOTES
+--------------
+- All routes are protected by middleware.ts
+- RLS policies enforce database security
+- Environment variables required for operation
+- Database migration must be run before use
+- Email verification required for new users
+- Google OAuth requires additional setup
